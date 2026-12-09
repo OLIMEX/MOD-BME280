@@ -1,0 +1,185 @@
+% Build with: tectonic MOD-BME280-datasheet.tex
+% Keep MOD-BME280-top.jpg and MOD-BME280-schematic-RevB.pdf beside this file.
+\documentclass[11pt,a4paper]{report}
+\usepackage[T1]{fontenc}
+\usepackage[margin=22mm,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{booktabs,tabularx}
+\usepackage{graphicx,xcolor,fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{OlimexRed}{HTML}{A41E26}
+\hypersetup{colorlinks=true,urlcolor=OlimexRed,
+  pdftitle={MOD-BME280 Board Datasheet (Revision A)}}
+\newcommand{\docrev}{A}
+\newcommand{\olimexsite}{\href{https://www.olimex.com}{www.olimex.com}}
+\newcommand{\iic}{I\textsuperscript{2}C}
+\newcommand{\productlink}{https://www.olimex.com/Products/Modules/Sensors/MOD-BME280/}
+\newcommand{\hardwarelink}{https://github.com/OLIMEX/MOD-BME280/tree/master/HARDWARE/MOD-BME280-Rev.B}
+\newcommand{\boschlink}{https://www.olimex.com/Products/Modules/Sensors/MOD-BME280/resources/BME280.pdf}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\color{OlimexRed} OLIMEX}
+\fancyhead[R]{\sffamily MOD-BME280 Board Datasheet}
+\fancyfoot[L]{\small\sffamily Revision \docrev\enspace|\enspace\olimexsite}
+\fancyfoot[R]{\small\sffamily\thepage}
+\fancypagestyle{plain}{}
+\newsavebox{\coverphoto}
+\makeatletter
+\renewcommand{\@makechapterhead}[1]{%
+  {\parindent\z@\raggedright\normalfont
+   \LARGE\bfseries \@chapapp\space\thechapter\par\nobreak
+   \vskip 6pt
+   \Large #1\par\nobreak
+   \vskip 17pt}}
+\renewcommand{\@makeschapterhead}[1]{%
+  {\parindent\z@\raggedright\normalfont
+   \LARGE\bfseries #1\par\nobreak
+   \vskip 17pt}}
+\makeatother
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{15mm}
+  {\Large\sffamily\bfseries\color{OlimexRed} OLIMEX\par}
+  \vspace{16mm}
+  {\Huge\sffamily\bfseries MOD-BME280\par}
+  {\Large Humidity, pressure, and temperature module\par}
+  \vspace{5mm}
+  {\large\sffamily BOARD DATASHEET\par}
+  {\normalsize Open Source Hardware\par}
+  \vspace{12mm}
+  % Clip the surrounding white margin in the PDF. The original JPEG is unchanged.
+  \sbox{\coverphoto}{\includegraphics{MOD-BME280-top.jpg}}
+  \edef\placecoverphoto{\noexpand\includegraphics[trim={%
+    \the\dimexpr.26\wd\coverphoto\relax\space
+    \the\dimexpr.16\ht\coverphoto\relax\space
+    \the\dimexpr.26\wd\coverphoto\relax\space
+    \the\dimexpr.16\ht\coverphoto\relax},clip,height=88mm]{MOD-BME280-top.jpg}}
+  \placecoverphoto
+  \par\vfill
+  {\small Document revision \docrev\enspace|\enspace \olimexsite
+    \enspace|\enspace 9 December 2026\par}
+\end{center}
+\clearpage
+\setcounter{tocdepth}{0}
+\tableofcontents
+
+\chapter{Overview}
+MOD-BME280 is an Open Source Hardware sensor board for environmental monitoring.
+It combines a Bosch BME280 with a 10-pin UEXT connector and four breadboard
+connections. A female-to-female UEXT cable is supplied. Olimex provides the
+\href{https://github.com/OLIMEX/MOD-BME280/tree/master/HARDWARE}{KiCad schematic and PCB design sources}.
+
+\section*{Module specifications}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Parameter & Value \\
+\midrule
+Supply and host logic & 3.3~V nominal \\
+Host interface, Rev B & \iic\ through UEXT (P1) or the four-pin connection (P2) \\
+7-bit \iic\ address, Rev B & \texttt{0x77} as drawn in the schematic.
+  SJ1 selects \texttt{0x76} when SDO is tied to ground. \\
+On-board bus pull-ups & 4.7~k$\Omega$ on SDA and SCL \\
+Board size & 22~mm $\times$ 35~mm, nominal \\
+\bottomrule
+\end{tabularx}
+
+\section*{Bosch BME280 sensor characteristics}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Parameter & Published sensor value \\
+\midrule
+Operating temperature & $-40$ to $+85\,^\circ$C \\
+Humidity range & 0--100\% relative humidity \\
+Pressure range & 300--1100~hPa \\
+Typical sensor current & 3.6~$\mu$A at 1~Hz with all three measurements enabled.
+  Sleep current is 0.1~$\mu$A typical. \\
+\bottomrule
+\end{tabularx}
+
+See the \href{\boschlink}{Bosch BME280 datasheet} for test conditions,
+accuracy, and measurement settings. Module supply current depends on the
+bus activity and the measurement configuration.
+
+\chapter{Setup}
+Use a 3.3~V supply and 3.3~V logic. Connecting a 5~V supply or 5~V logic
+can damage the module. With the host powered off, align pin~1 on both UEXT
+connectors, attach the cable, and power the host. Scan the \iic\ bus or set
+the sketch address explicitly. Check both \texttt{0x77} and \texttt{0x76}
+if a board does not respond at the expected address.
+
+\chapter{Hardware}
+\section*{UEXT connector (P1)}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+Pin & Signal & Function \\
+\midrule
+1 & 3.3~V & Module supply input \\
+2 & GND & Ground \\
+5 & SCL & \iic\ clock \\
+6 & SDA & \iic\ data \\
+3, 4, 7--10 & NC & Unconnected on Rev B \\
+\bottomrule
+\end{tabularx}
+
+P2 exposes the same four nets for a breadboard connection. Follow the
+board markings and the \href{\hardwarelink}{Rev B hardware files} for
+pad identification. The Rev B schematic ties the sensor's CSB input
+high for \iic. The Bosch chip also supports SPI, and the module's
+standard Rev B connectors are wired for \iic.
+
+\chapter{Software and examples}
+\begin{tabularx}{\linewidth}{@{}p{0.31\linewidth}X@{}}
+\toprule
+Host & Olimex reference \\
+\midrule
+ESP32-POE &
+  \href{https://github.com/OLIMEX/ESP32-POE/blob/master/SOFTWARE/ARDUINO/ESP32_PoE_MOD_BME280/ESP32_PoE_MOD_BME280.ino}{Basic Arduino sketch}.
+  Use this for a first sensor read. \\
+ESP32 boards &
+  \href{https://github.com/OLIMEX/ESP32-POE/tree/master/SOFTWARE/ARDUINO/ESP32-BME280-WEB}{Arduino web examples}.
+  See the repository for the available sketches and host configuration. \\
+OLIMEXINO-328 &
+  \href{https://github.com/OLIMEX/MOD-BME280/tree/master/SOFTWARE/MOD-BME280}{Arduino example and bundled driver sources}.
+  Set the host to 3.3~V before connecting the module. \\
+\bottomrule
+\end{tabularx}
+
+Select the host board in Arduino IDE, configure the \iic\ pins for that
+host, and check the sensor address in the selected example. A successful
+read should report temperature, pressure, and relative humidity.
+
+\chapter{Schematic}
+The schematic below shows the revision B circuit. The editable schematic and
+PCB layout are available in the \href{\hardwarelink}{Olimex KiCad sources}.
+
+\begin{center}
+  \includegraphics[width=\linewidth,height=140mm,keepaspectratio]{MOD-BME280-schematic-RevB.pdf}
+\end{center}
+
+\chapter{Reference documents and revision history}
+\section*{Reference documents}
+\begin{itemize}
+  \item \href{\productlink}{Olimex MOD-BME280 product page} with current
+        hardware, software, and conformity links.
+  \item \href{\hardwarelink}{MOD-BME280 Rev B schematic and KiCad sources}.
+  \item \href{\boschlink}{Bosch Sensortec BME280 datasheet} for register
+        definitions, timing, operating modes, and sensor accuracy.
+\end{itemize}
+
+\section*{Revision history}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+Document & Date & Change \\
+\midrule
+\docrev & 2026-12-09 & Initial release. \\
+\bottomrule
+\end{tabularx}
+
+% Before release, check the shipped PCB revision and SJ1 default against
+% a production sample. The 2018 announcement gave 0x76 as the default.
+\end{document}

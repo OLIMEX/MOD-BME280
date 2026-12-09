@@ -6,6 +6,8 @@
 \usepackage{booktabs,tabularx}
 \usepackage{graphicx,xcolor,fancyhdr}
 \usepackage{hyperref}
+\renewcommand{\familydefault}{\sfdefault}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
 \definecolor{OlimexRed}{HTML}{A41E26}
 \hypersetup{colorlinks=true,urlcolor=OlimexRed,
@@ -18,6 +20,7 @@
 \newcommand{\boschlink}{https://www.olimex.com/Products/Modules/Sensors/MOD-BME280/resources/BME280.pdf}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
+\raggedright
 \renewcommand{\arraystretch}{1.2}
 \pagestyle{fancy}
 \fancyhf{}
@@ -75,7 +78,7 @@ connections. A female-to-female UEXT cable is supplied. Olimex provides the
 \href{https://github.com/OLIMEX/MOD-BME280/tree/master/HARDWARE}{KiCad schematic and PCB design sources}.
 
 \section*{Module specifications}
-\begin{tabularx}{\linewidth}{@{}lX@{}}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
 \toprule
 Parameter & Value \\
 \midrule
@@ -89,7 +92,7 @@ Board size & 22~mm $\times$ 35~mm, nominal \\
 \end{tabularx}
 
 \section*{Bosch BME280 sensor characteristics}
-\begin{tabularx}{\linewidth}{@{}lX@{}}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
 \toprule
 Parameter & Published sensor value \\
 \midrule
@@ -114,7 +117,7 @@ if a board does not respond at the expected address.
 
 \chapter{Hardware}
 \section*{UEXT connector (P1)}
-\begin{tabularx}{\linewidth}{@{}llX@{}}
+\begin{tabularx}{\linewidth}{@{}llY@{}}
 \toprule
 Pin & Signal & Function \\
 \midrule
@@ -133,7 +136,7 @@ high for \iic. The Bosch chip also supports SPI, and the module's
 standard Rev B connectors are wired for \iic.
 
 \chapter{Software and examples}
-\begin{tabularx}{\linewidth}{@{}p{0.31\linewidth}X@{}}
+\begin{tabularx}{\linewidth}{@{}p{0.31\linewidth}Y@{}}
 \toprule
 Host & Olimex reference \\
 \midrule
@@ -172,7 +175,7 @@ PCB layout are available in the \href{\hardwarelink}{Olimex KiCad sources}.
 \end{itemize}
 
 \section*{Revision history}
-\begin{tabularx}{\linewidth}{@{}llX@{}}
+\begin{tabularx}{\linewidth}{@{}llY@{}}
 \toprule
 Document & Date & Change \\
 \midrule

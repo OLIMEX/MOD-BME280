@@ -1,4 +1,5 @@
-% Build with: tectonic MOD-BME280-datasheet.tex
+% Build with: tectonic MOD-BME280-users-manual.tex
+% Keep MOD-BME280-board-photo.jpg beside the other image and schematic assets.
 % Keep MOD-BME280-top.jpg and MOD-BME280-schematic-RevB.pdf beside this file.
 \documentclass[11pt,a4paper]{report}
 \usepackage[T1]{fontenc}
@@ -11,8 +12,8 @@
 
 \definecolor{OlimexRed}{HTML}{A41E26}
 \hypersetup{colorlinks=true,urlcolor=OlimexRed,
-  pdftitle={MOD-BME280 Board Datasheet (Revision A)}}
-\newcommand{\docrev}{A}
+  pdftitle={MOD-BME280 User's Manual (Revision B)}}
+\newcommand{\docrev}{B}
 \newcommand{\olimexsite}{\href{https://www.olimex.com}{www.olimex.com}}
 \newcommand{\iic}{I\textsuperscript{2}C}
 \newcommand{\productlink}{https://www.olimex.com/Products/Modules/Sensors/MOD-BME280/}
@@ -25,7 +26,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\sffamily\bfseries\color{OlimexRed} OLIMEX}
-\fancyhead[R]{\sffamily MOD-BME280 Board Datasheet}
+\fancyhead[R]{\sffamily MOD-BME280 User's Manual}
 \fancyfoot[L]{\small\sffamily Revision \docrev\enspace|\enspace\olimexsite}
 \fancyfoot[R]{\small\sffamily\thepage}
 \fancypagestyle{plain}{}
@@ -36,7 +37,10 @@
    \LARGE\bfseries \@chapapp\space\thechapter\par\nobreak
    \vskip 6pt
    \Large #1\par\nobreak
-   \vskip 17pt}}
+   \vskip 6pt}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {9pt plus 2pt minus 1pt}{5pt}%
+  {\normalfont\Large\bfseries}}
 \renewcommand{\@makeschapterhead}[1]{%
   {\parindent\z@\raggedright\normalfont
    \LARGE\bfseries #1\par\nobreak
@@ -52,7 +56,7 @@
   {\Huge\sffamily\bfseries MOD-BME280\par}
   {\Large Humidity, pressure, and temperature module\par}
   \vspace{5mm}
-  {\large\sffamily BOARD DATASHEET\par}
+  {\large\sffamily USER'S MANUAL\par}
   {\normalsize Open Source Hardware\par}
   \vspace{12mm}
   % Clip the surrounding white margin in the PDF. The original JPEG is unchanged.
@@ -65,7 +69,7 @@
   \placecoverphoto
   \par\vfill
   {\small Document revision \docrev\enspace|\enspace \olimexsite
-    \enspace|\enspace 9 December 2026\par}
+    \enspace|\enspace 18 December 2026\par}
 \end{center}
 \clearpage
 \setcounter{tocdepth}{0}
@@ -87,7 +91,7 @@ Host interface, Rev B & \iic\ through UEXT (P1) or the four-pin connection (P2) 
 7-bit \iic\ address, Rev B & \texttt{0x77} as drawn in the schematic.
   SJ1 selects \texttt{0x76} when SDO is tied to ground. \\
 On-board bus pull-ups & 4.7~k$\Omega$ on SDA and SCL \\
-Board size & 22~mm $\times$ 35~mm, nominal \\
+Bare PCB & 850~mil $\times$ 950~mil (approximately 21.59~mm $\times$ 24.13~mm) \\
 \bottomrule
 \end{tabularx}
 
@@ -135,6 +139,69 @@ pad identification. The Rev B schematic ties the sensor's CSB input
 high for \iic. The Bosch chip also supports SPI, and the module's
 standard Rev B connectors are wired for \iic.
 
+\section*{Breadboard header (P2) and address jumper}
+P2 pins 1--4 are GND, 3.3~V, SDA, and SCL, respectively.
+SJ1 selects the 7-bit \iic\ address. On the published revision B layout,
+position 1 connects SDO to VDDIO for \texttt{0x77}. Position 0 connects SDO
+to ground for \texttt{0x76}. Power off before changing the solder bridge.
+
+\section*{Bare PCB dimensions}
+The revision B KiCad outline measures 850~mil $\times$ 950~mil
+(approximately 21.59~mm $\times$ 24.13~mm), excluding connector plastic and pins.
+\begin{center}
+  \setlength{\unitlength}{0.8mm}
+  \begin{picture}(82,76)
+    \put(22,64){\line(1,0){51}}
+    \put(22,64){\line(0,-1){27}}
+    \put(73,64){\line(0,-1){27}}
+    \qbezier(22,37)(28.75,22)(35.5,7)
+    \qbezier(73,37)(66.25,22)(59.5,7)
+    \put(35.5,7){\line(1,0){24}}
+    \put(22,65){\line(0,1){9}}
+    \put(73,65){\line(0,1){9}}
+    \put(40,71){\vector(-1,0){18}}
+    \put(55,71){\vector(1,0){18}}
+    \put(47.5,71){\makebox(0,0){\small 850 mil}}
+    \put(8,7){\line(1,0){26}}
+    \put(8,64){\line(1,0){13}}
+    \put(11,28){\vector(0,-1){21}}
+    \put(11,43){\vector(0,1){21}}
+    \put(11,35.5){\makebox(0,0){\rotatebox{90}{\small 950 mil}}}
+  \end{picture}
+\end{center}
+
+\clearpage
+\section*{Board layout}
+\begin{center}
+  \setlength{\unitlength}{1mm}
+  \sbox{\coverphoto}{\includegraphics{MOD-BME280-board-photo.jpg}}
+  \edef\placebmephoto{\noexpand\includegraphics[trim={%
+    \the\dimexpr.45007\wd\coverphoto\relax\space
+    \the\dimexpr.25509\ht\coverphoto\relax\space
+    \the\dimexpr.21067\wd\coverphoto\relax\space
+    \the\dimexpr.41606\ht\coverphoto\relax},clip,width=112mm]{MOD-BME280-board-photo.jpg}}
+  \begin{picture}(165,112)
+    \put(18,10){%
+      \special{pdf:bcontent}%
+      \special{pdf:code q 5.89 6.40 m 11.52 197.66 l 23.04 197.66 l 23.30 225.82 l 107.02 224.80 l 107.53 196.89 l 116.49 195.86 l 221.72 150.04 l 225.82 152.60 l 247.84 152.60 l 249.12 142.87 l 294.69 142.10 l 296.23 139.03 l 294.95 136.72 l 249.89 136.98 l 249.63 121.36 l 298.53 120.59 l 300.84 118.03 l 298.79 115.47 l 250.40 115.98 l 251.17 99.08 l 301.61 98.57 l 303.40 96.01 l 301.86 93.45 l 251.42 93.71 l 252.19 76.30 l 303.91 75.79 l 305.96 72.97 l 303.65 70.15 l 252.96 70.66 l 252.19 61.45 l 228.12 54.79 l 117.01 5.63 l h W n}%
+      \placebmephoto
+      \special{pdf:code Q}%
+      \special{pdf:econtent}}
+    \put(28,53){\line(-1,0){15}}
+    \put(12,53){\makebox(0,0)[r]{\small UEXT}}
+    \put(62,71){\line(0,1){26}}
+    \put(62,100){\makebox(0,0){\small SJ1 address select}}
+    \put(121,59){\line(1,0){12}}
+    \put(121,51.5){\line(1,0){12}}
+    \put(122,43.8){\line(1,0){11}}
+    \put(122,35.8){\line(1,0){11}}
+    \put(135,59){\makebox(0,0)[l]{\small 1 GND}}
+    \put(135,51.5){\makebox(0,0)[l]{\small 2 3.3 V}}
+    \put(135,43.8){\makebox(0,0)[l]{\small 3 SDA}}
+    \put(135,35.8){\makebox(0,0)[l]{\small 4 SCL}}
+  \end{picture}
+\end{center}
+
 \chapter{Software and examples}
 \begin{tabularx}{\linewidth}{@{}p{0.31\linewidth}Y@{}}
 \toprule
@@ -179,7 +246,9 @@ PCB layout are available in the \href{\hardwarelink}{Olimex KiCad sources}.
 \toprule
 Document & Date & Change \\
 \midrule
-\docrev & 2026-12-09 & Initial release. \\
+A & 2026-12-09 & Initial release. \\
+B & 2026-12-18 & Added the annotated board photo, breadboard pinout and SJ1 notes,
+  and bare PCB dimensions. \\
 \bottomrule
 \end{tabularx}
 

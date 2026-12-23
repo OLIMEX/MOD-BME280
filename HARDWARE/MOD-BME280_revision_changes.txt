@@ -1,0 +1,11 @@
+Revision B1:
+
+P2 connector was mirrored in the schematic. The PCB and white print were fine, only the schematic was wrong.
+
+Important! There were no hardware changes between revision B and B1, just a mistake in the schematic.
+
+=====
+
+Revision B:
+
+Changed the UEXT Connector to GPH254SMT02*05 

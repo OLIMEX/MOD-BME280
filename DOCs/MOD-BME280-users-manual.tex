@@ -1,6 +1,5 @@
 % Build with: tectonic MOD-BME280-users-manual.tex
-% Keep MOD-BME280-board-photo.jpg beside the other image and schematic assets.
-% Keep MOD-BME280-top.jpg and MOD-BME280-schematic-RevB.pdf beside this file.
+% Keep MOD-BME280-board-photo.jpg and MOD-BME280-top.jpg beside this file.
 \documentclass[11pt,a4paper]{report}
 \usepackage[T1]{fontenc}
 \usepackage[margin=22mm,headheight=15pt,headsep=16pt]{geometry}
@@ -12,12 +11,12 @@
 
 \definecolor{OlimexRed}{HTML}{A41E26}
 \hypersetup{colorlinks=true,urlcolor=OlimexRed,
-  pdftitle={MOD-BME280 User's Manual (Revision B)}}
-\newcommand{\docrev}{B}
+  pdftitle={MOD-BME280 User's Manual (Revision C)}}
+\newcommand{\docrev}{C}
 \newcommand{\olimexsite}{\href{https://www.olimex.com}{www.olimex.com}}
 \newcommand{\iic}{I\textsuperscript{2}C}
 \newcommand{\productlink}{https://www.olimex.com/Products/Modules/Sensors/MOD-BME280/}
-\newcommand{\hardwarelink}{https://github.com/OLIMEX/MOD-BME280/tree/master/HARDWARE/MOD-BME280-Rev.B}
+\newcommand{\hardwarelink}{https://github.com/OLIMEX/MOD-BME280/tree/master/HARDWARE/MOD-BME280-Rev.B1}
 \newcommand{\boschlink}{https://www.olimex.com/Products/Modules/Sensors/MOD-BME280/resources/BME280.pdf}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
@@ -69,7 +68,7 @@
   \placecoverphoto
   \par\vfill
   {\small Document revision \docrev\enspace|\enspace \olimexsite
-    \enspace|\enspace 18 December 2026\par}
+  \enspace|\enspace 23 December 2026\par}
 \end{center}
 \clearpage
 \setcounter{tocdepth}{0}
@@ -135,7 +134,7 @@ Pin & Signal & Function \\
 
 P2 exposes the same four nets for a breadboard connection. Follow the
 board markings and the \href{\hardwarelink}{Rev B hardware files} for
-pad identification. The Rev B schematic ties the sensor's CSB input
+pad identification. The Rev B1 schematic ties the sensor's CSB input
 high for \iic. The Bosch chip also supports SPI, and the module's
 standard Rev B connectors are wired for \iic.
 
@@ -224,11 +223,12 @@ host, and check the sensor address in the selected example. A successful
 read should report temperature, pressure, and relative humidity.
 
 \chapter{Schematic}
-The schematic below shows the revision B circuit. The editable schematic and
-PCB layout are available in the \href{\hardwarelink}{Olimex KiCad sources}.
+Revision B1 corrects the mirrored P2 connector in the revision B schematic
+to match the existing PCB and silkscreen. The editable schematic and PCB
+layout are available in the \href{\hardwarelink}{Olimex KiCad sources}.
 
 \begin{center}
-  \includegraphics[width=\linewidth,height=140mm,keepaspectratio]{MOD-BME280-schematic-RevB.pdf}
+  \includegraphics[width=\linewidth,height=140mm,keepaspectratio]{../HARDWARE/MOD-BME280-Rev.B1/MOD-BME280_RevB1.pdf}
 \end{center}
 
 \chapter{Reference documents and revision history}
@@ -236,7 +236,7 @@ PCB layout are available in the \href{\hardwarelink}{Olimex KiCad sources}.
 \begin{itemize}
   \item \href{\productlink}{Olimex MOD-BME280 product page} with current
         hardware, software, and conformity links.
-  \item \href{\hardwarelink}{MOD-BME280 Rev B schematic and KiCad sources}.
+  \item \href{\hardwarelink}{MOD-BME280 Rev B1 schematic and KiCad sources}.
   \item \href{\boschlink}{Bosch Sensortec BME280 datasheet} for register
         definitions, timing, operating modes, and sensor accuracy.
 \end{itemize}
@@ -249,6 +249,7 @@ Document & Date & Change \\
 A & 2026-12-09 & Initial release. \\
 B & 2026-12-18 & Added the annotated board photo, breadboard pinout and SJ1 notes,
   and bare PCB dimensions. \\
+C & 2026-12-23 & Replaced the schematic with Rev B1, which shows P2 as wired on the existing board. \\
 \bottomrule
 \end{tabularx}
 
